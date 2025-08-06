@@ -1,0 +1,1136 @@
+{
+  "425": {
+    "inputs": {
+      "text": "nipple, tatoo, (nsfw:1.7), piercing, naked, see_through, trimmed nails, ( nipple outline:1.5), nipples, visible nipples, nipple outline, tight clothing, thin fabric, perky, nsfw, breast detail, erotic, suggestive, see-through, bulge, embedding:neg\\realism\\badhandv4, ",
+      "clip": [
+        "1017",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative Prompt"
+    }
+  },
+  "582": {
+    "inputs": {
+      "image": "ComfyUI_temp_halpc_00021_.png",
+      "upload": "image"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "624": {
+    "inputs": {
+      "ckpt_name": "batchXLPHOTOREAL_v1Safetensor.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Load Checkpoint"
+    }
+  },
+  "696": {
+    "inputs": {
+      "enabled": true,
+      "swap_model": "inswapper_128.onnx",
+      "facedetection": "retinaface_resnet50",
+      "face_restore_model": "GFPGANv1.4.pth",
+      "face_restore_visibility": 1,
+      "codeformer_weight": 0.65,
+      "detect_gender_input": "no",
+      "detect_gender_source": "no",
+      "input_faces_index": "0",
+      "source_faces_index": "0",
+      "console_log_level": 1,
+      "input_image": [
+        "1085",
+        0
+      ],
+      "source_image": [
+        "582",
+        0
+      ]
+    },
+    "class_type": "ReActorFaceSwap",
+    "_meta": {
+      "title": "ReActor 🌌 Fast Face Swap"
+    }
+  },
+  "736": {
+    "inputs": {
+      "vae_name": "sdxl.vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "761": {
+    "inputs": {
+      "weight": 0.5,
+      "weight_faceidv2": 0.6,
+      "weight_type": "linear",
+      "combine_embeds": "concat",
+      "start_at": 0,
+      "end_at": 1,
+      "embeds_scaling": "V only",
+      "model": [
+        "762",
+        0
+      ],
+      "ipadapter": [
+        "762",
+        1
+      ],
+      "image": [
+        "774",
+        0
+      ],
+      "image_negative": [
+        "779",
+        0
+      ]
+    },
+    "class_type": "IPAdapterFaceID",
+    "_meta": {
+      "title": "IPAdapter FaceID"
+    }
+  },
+  "762": {
+    "inputs": {
+      "preset": "FACEID PLUS V2",
+      "lora_strength": 0.45,
+      "provider": "CPU",
+      "model": [
+        "1017",
+        0
+      ]
+    },
+    "class_type": "IPAdapterUnifiedLoaderFaceID",
+    "_meta": {
+      "title": "IPAdapter Unified Loader FaceID"
+    }
+  },
+  "770": {
+    "inputs": {
+      "seed": 95361348249750,
+      "steps": 6,
+      "cfg": 1.6,
+      "sampler_name": "lcm",
+      "scheduler": "exponential",
+      "denoise": 1,
+      "model": [
+        "761",
+        0
+      ],
+      "positive": [
+        "1002",
+        0
+      ],
+      "negative": [
+        "425",
+        0
+      ],
+      "latent_image": [
+        "773",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "771": {
+    "inputs": {
+      "samples": [
+        "770",
+        0
+      ],
+      "vae": [
+        "736",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "773": {
+    "inputs": {
+      "width": 1080,
+      "height": 1352,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Empty Latent Image"
+    }
+  },
+  "774": {
+    "inputs": {
+      "intensity": 0.3,
+      "scale": 10,
+      "temperature": 0,
+      "vignette": 0,
+      "image": [
+        "582",
+        0
+      ]
+    },
+    "class_type": "FilmGrain",
+    "_meta": {
+      "title": "FilmGrain"
+    }
+  },
+  "779": {
+    "inputs": {
+      "type": "fade",
+      "strength": 0.75,
+      "blur": 0,
+      "image_optional": [
+        "582",
+        0
+      ]
+    },
+    "class_type": "IPAdapterNoise",
+    "_meta": {
+      "title": "IPAdapter Noise"
+    }
+  },
+  "781": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "lora_1": {
+        "on": true,
+        "lora": "xl\\FameGrid_Bold_SDXL_V1.safetensors",
+        "strength": 0.65
+      },
+      "lora_2": {
+        "on": true,
+        "lora": "xl\\detailed_notrigger.safetensors",
+        "strength": 0.1
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "624",
+        0
+      ],
+      "clip": [
+        "624",
+        1
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)"
+    }
+  },
+  "862": {
+    "inputs": {
+      "scale": 1.5,
+      "adaptive_scale": 0,
+      "unet_block": "output",
+      "unet_block_id": 0,
+      "sigma_start": -1,
+      "sigma_end": -1,
+      "rescale": 0,
+      "rescale_mode": "full",
+      "unet_block_list": "",
+      "model": [
+        "1172",
+        0
+      ]
+    },
+    "class_type": "PerturbedAttention",
+    "_meta": {
+      "title": "magic"
+    }
+  },
+  "864": {
+    "inputs": {
+      "pixels": [
+        "979",
+        0
+      ],
+      "vae": [
+        "736",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "latent"
+    }
+  },
+  "865": {
+    "inputs": {
+      "samples": [
+        "868",
+        0
+      ],
+      "vae": [
+        "736",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "unlatent"
+    }
+  },
+  "868": {
+    "inputs": {
+      "seed": 770472097964094,
+      "steps": 8,
+      "cfg": 4,
+      "sampler_name": "deis",
+      "scheduler": "karras",
+      "denoise": 0.45,
+      "model": [
+        "862",
+        0
+      ],
+      "positive": [
+        "1002",
+        0
+      ],
+      "negative": [
+        "425",
+        0
+      ],
+      "latent_image": [
+        "864",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "high salary slave"
+    }
+  },
+  "919": {
+    "inputs": {
+      "amount": 0.75,
+      "image": [
+        "865",
+        0
+      ]
+    },
+    "class_type": "ImageCASharpening+",
+    "_meta": {
+      "title": "🔧 Image Contrast Adaptive Sharpening"
+    }
+  },
+  "923": {
+    "inputs": {
+      "enabled": true,
+      "swap_model": "inswapper_128.onnx",
+      "facedetection": "retinaface_resnet50",
+      "face_restore_model": "GFPGANv1.4.pth",
+      "face_restore_visibility": 1,
+      "codeformer_weight": 0.55,
+      "detect_gender_input": "no",
+      "detect_gender_source": "no",
+      "input_faces_index": "0",
+      "source_faces_index": "0",
+      "console_log_level": 1,
+      "input_image": [
+        "919",
+        0
+      ],
+      "source_image": [
+        "582",
+        0
+      ]
+    },
+    "class_type": "ReActorFaceSwap",
+    "_meta": {
+      "title": "ReActor 🌌 Fast Face Swap"
+    }
+  },
+  "945": {
+    "inputs": {
+      "padding": 3,
+      "padding_percent": 0.08,
+      "index": 0,
+      "analysis_models": [
+        "958",
+        0
+      ],
+      "image": [
+        "992",
+        0
+      ]
+    },
+    "class_type": "FaceBoundingBox",
+    "_meta": {
+      "title": "Face Bounding Box"
+    }
+  },
+  "950": {
+    "inputs": {},
+    "class_type": "LoadCLIPSegModels+",
+    "_meta": {
+      "title": "🔧 Load CLIPSeg Models"
+    }
+  },
+  "952": {
+    "inputs": {
+      "prompt": "face",
+      "threshold": 0.4,
+      "smooth": 24,
+      "dilate": 8,
+      "blur": 24,
+      "clip_seg": [
+        "950",
+        0
+      ],
+      "image": [
+        "954",
+        0
+      ]
+    },
+    "class_type": "ApplyCLIPSeg+",
+    "_meta": {
+      "title": "🔧 Apply CLIPSeg"
+    }
+  },
+  "953": {
+    "inputs": {
+      "width": [
+        "945",
+        3
+      ],
+      "height": [
+        "945",
+        4
+      ],
+      "interpolation": "lanczos",
+      "method": "keep proportion",
+      "condition": "always",
+      "multiple_of": 0,
+      "image": [
+        "954",
+        0
+      ]
+    },
+    "class_type": "ImageResize+",
+    "_meta": {
+      "title": "🔧 Image Resize"
+    }
+  },
+  "954": {
+    "inputs": {
+      "density": 0.9,
+      "intensity": 0.06,
+      "highlights": 1,
+      "supersample_factor": 1,
+      "image": [
+        "1053",
+        0
+      ]
+    },
+    "class_type": "Image Film Grain",
+    "_meta": {
+      "title": "grain (optional)"
+    }
+  },
+  "956": {
+    "inputs": {
+      "width": 1024,
+      "height": 0,
+      "interpolation": "lanczos",
+      "method": "keep proportion",
+      "condition": "always",
+      "multiple_of": 0,
+      "image": [
+        "945",
+        0
+      ]
+    },
+    "class_type": "ImageResize+",
+    "_meta": {
+      "title": "🔧 Image Resize"
+    }
+  },
+  "958": {
+    "inputs": {
+      "library": "insightface",
+      "provider": "CPU"
+    },
+    "class_type": "FaceAnalysisModels",
+    "_meta": {
+      "title": "Face Analysis Models"
+    }
+  },
+  "959": {
+    "inputs": {
+      "x": [
+        "945",
+        1
+      ],
+      "y": [
+        "945",
+        2
+      ],
+      "resize_source": false,
+      "destination": [
+        "919",
+        0
+      ],
+      "source": [
+        "953",
+        0
+      ],
+      "mask": [
+        "952",
+        0
+      ]
+    },
+    "class_type": "ImageCompositeMasked",
+    "_meta": {
+      "title": "ImageCompositeMasked"
+    }
+  },
+  "966": {
+    "inputs": {
+      "color_space": "LAB",
+      "factor": 1,
+      "device": "auto",
+      "batch_size": 0,
+      "image": [
+        "923",
+        0
+      ],
+      "reference": [
+        "919",
+        0
+      ]
+    },
+    "class_type": "ImageColorMatch+",
+    "_meta": {
+      "title": "🔧 Image Color Match"
+    }
+  },
+  "968": {
+    "inputs": {
+      "sharpen_radius": 1,
+      "sigma": 0.5,
+      "alpha": 0.30000000000000004,
+      "image": [
+        "966",
+        0
+      ]
+    },
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Image Sharpen"
+    }
+  },
+  "974": {
+    "inputs": {
+      "factor": 1.08,
+      "image": [
+        "968",
+        0
+      ]
+    },
+    "class_type": "JWImageContrast",
+    "_meta": {
+      "title": "Image Contrast"
+    }
+  },
+  "977": {
+    "inputs": {
+      "color_space": "LAB",
+      "factor": 1,
+      "device": "auto",
+      "batch_size": 0,
+      "image": [
+        "696",
+        0
+      ],
+      "reference": [
+        "1085",
+        0
+      ]
+    },
+    "class_type": "ImageColorMatch+",
+    "_meta": {
+      "title": "🔧 Image Color Match"
+    }
+  },
+  "979": {
+    "inputs": {
+      "factor": 0.96,
+      "image": [
+        "980",
+        0
+      ]
+    },
+    "class_type": "JWImageSaturation",
+    "_meta": {
+      "title": "Image Saturation"
+    }
+  },
+  "980": {
+    "inputs": {
+      "factor": 1,
+      "image": [
+        "977",
+        0
+      ]
+    },
+    "class_type": "JWImageContrast",
+    "_meta": {
+      "title": "Image Contrast"
+    }
+  },
+  "992": {
+    "inputs": {
+      "factor": 1.12,
+      "image": [
+        "974",
+        0
+      ]
+    },
+    "class_type": "JWImageSaturation",
+    "_meta": {
+      "title": "Image Saturation"
+    }
+  },
+  "999": {
+    "inputs": {
+      "wildcard_text": " Ultra-realistic (hyperrealism:1.2), (8K UHD:1.2), (photorealistic:1.2),\nZoxana and the man Now both nude, she straddles him on the open car hood, her legs wrapped around his hips, riding him passionately as they brace against the windshield, sweat glistening on their bodies, the empty highway stretching into twilight behind them, erotic realism\n\n\n\n hyper-detailed, 8K photorealistic, shaved_hands",
+      "populated_text": " Ultra-realistic (hyperrealism:1.2), (8K UHD:1.2), (photorealistic:1.2),\nZoxana and the man Now both nude, she straddles him on the open car hood, her legs wrapped around his hips, riding him passionately as they brace against the windshield, sweat glistening on their bodies, the empty highway stretching into twilight behind them, erotic realism\n\n\n\n hyper-detailed, 8K photorealistic, shaved_hands",
+      "mode": "populate",
+      "seed": 93033330460437,
+      "Select to add Wildcard": "Select the Wildcard to add to the text"
+    },
+    "class_type": "ImpactWildcardProcessor",
+    "_meta": {
+      "title": "ImpactWildcardProcessor"
+    }
+  },
+  "1002": {
+    "inputs": {
+      "text": [
+        "999",
+        0
+      ],
+      "clip": [
+        "1017",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "1017": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "lora_1": {
+        "on": true,
+        "lora": "common\\dmd2_sdxl_4step_lora_fp16.safetensors",
+        "strength": 0.85
+      },
+      "lora_2": {
+        "on": true,
+        "lora": "xl\\skin texture style v4.safetensors",
+        "strength": 0.20000000000000007
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "781",
+        0
+      ],
+      "clip": [
+        "781",
+        1
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)"
+    }
+  },
+  "1022": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "scale_by": 0.7000000000000001,
+      "image": [
+        "1186",
+        0
+      ]
+    },
+    "class_type": "ImageScaleBy",
+    "_meta": {
+      "title": "downscale (optional)"
+    }
+  },
+  "1051": {
+    "inputs": {
+      "seed": 1,
+      "steps": 4,
+      "cfg": 4,
+      "sampler_name": "deis",
+      "scheduler": "karras",
+      "denoise": 0.08,
+      "model": [
+        "1055",
+        0
+      ],
+      "positive": [
+        "1057",
+        0
+      ],
+      "negative": [
+        "425",
+        0
+      ],
+      "latent_image": [
+        "1052",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "Face improvement"
+    }
+  },
+  "1052": {
+    "inputs": {
+      "pixels": [
+        "956",
+        0
+      ],
+      "vae": [
+        "736",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "latent"
+    }
+  },
+  "1053": {
+    "inputs": {
+      "samples": [
+        "1051",
+        0
+      ],
+      "vae": [
+        "736",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "unlatent"
+    }
+  },
+  "1055": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "lora_1": {
+        "on": true,
+        "lora": "xl\\skin texture style v4.safetensors",
+        "strength": 0.85
+      },
+      "lora_2": {
+        "on": false,
+        "lora": "xl\\skin texture style v4.safetensors",
+        "strength": 0.20000000000000007
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "862",
+        0
+      ],
+      "clip": [
+        "624",
+        1
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)"
+    }
+  },
+  "1057": {
+    "inputs": {
+      "text": "realisticskin, real skin pores, skin lines",
+      "clip": [
+        "1055",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "negative"
+    }
+  },
+  "1082": {
+    "inputs": {
+      "text": "extra fingers, six fingers, more than five fingers, mutated hand, deformed fingers, distorted hand, abnormal anatomy, artifact, poorly drawn hands, missing fingers, broken fingers, fused fingers, glitch, cartoonish, low detail",
+      "clip": [
+        "624",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative Prompt"
+    }
+  },
+  "1085": {
+    "inputs": {
+      "samples": [
+        "1162",
+        0
+      ],
+      "vae": [
+        "736",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "1131": {
+    "inputs": {
+      "model_name": "sam_vit_b_01ec64.pth",
+      "device_mode": "Prefer GPU"
+    },
+    "class_type": "SAMLoader",
+    "_meta": {
+      "title": "SAMLoader (Impact)"
+    }
+  },
+  "1134": {
+    "inputs": {
+      "model_name": "GroundingDINO_SwinT_OGC (694MB)"
+    },
+    "class_type": "GroundingDinoModelLoader (segment anything)",
+    "_meta": {
+      "title": "GroundingDinoModelLoader (segment anything)"
+    }
+  },
+  "1142": {
+    "inputs": {
+      "expand": 5,
+      "tapered_corners": true,
+      "mask": [
+        "1143",
+        1
+      ]
+    },
+    "class_type": "GrowMask",
+    "_meta": {
+      "title": "GrowMask"
+    }
+  },
+  "1143": {
+    "inputs": {
+      "prompt": "hand, fingers",
+      "threshold": 0.25,
+      "sam_model": [
+        "1131",
+        0
+      ],
+      "grounding_dino_model": [
+        "1134",
+        0
+      ],
+      "image": [
+        "771",
+        0
+      ]
+    },
+    "class_type": "GroundingDinoSAMSegment (segment anything)",
+    "_meta": {
+      "title": "GroundingDinoSAMSegment (segment anything)"
+    }
+  },
+  "1155": {
+    "inputs": {
+      "text": "((five fingers)),((fingers clearly separated)), ((realistic hand anatomy)),((human hand)), ((natural anatomy))"
+    },
+    "class_type": "PrimitiveText",
+    "_meta": {
+      "title": "Text"
+    }
+  },
+  "1156": {
+    "inputs": {
+      "delimiter": ", ",
+      "clean_whitespace": "true",
+      "text_a": [
+        "1155",
+        0
+      ],
+      "text_b": [
+        "999",
+        0
+      ]
+    },
+    "class_type": "Text Concatenate",
+    "_meta": {
+      "title": "Text Concatenate"
+    }
+  },
+  "1157": {
+    "inputs": {
+      "text": [
+        "1156",
+        0
+      ],
+      "clip": [
+        "624",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "1159": {
+    "inputs": {
+      "head": "fooocus_inpaint_head.pth",
+      "patch": "inpaint_v26.fooocus.patch"
+    },
+    "class_type": "INPAINT_LoadFooocusInpaint",
+    "_meta": {
+      "title": "Load Fooocus Inpaint"
+    }
+  },
+  "1160": {
+    "inputs": {
+      "positive": [
+        "1157",
+        0
+      ],
+      "negative": [
+        "1082",
+        0
+      ],
+      "vae": [
+        "736",
+        0
+      ],
+      "pixels": [
+        "1166",
+        0
+      ],
+      "mask": [
+        "1142",
+        0
+      ]
+    },
+    "class_type": "INPAINT_VAEEncodeInpaintConditioning",
+    "_meta": {
+      "title": "VAE Encode & Inpaint Conditioning"
+    }
+  },
+  "1161": {
+    "inputs": {
+      "model": [
+        "1170",
+        0
+      ],
+      "patch": [
+        "1159",
+        0
+      ],
+      "latent": [
+        "1160",
+        2
+      ]
+    },
+    "class_type": "INPAINT_ApplyFooocusInpaint",
+    "_meta": {
+      "title": "Apply Fooocus Inpaint"
+    }
+  },
+  "1162": {
+    "inputs": {
+      "seed": 135516102233952,
+      "steps": 12,
+      "cfg": 4,
+      "sampler_name": "deis",
+      "scheduler": "karras",
+      "denoise": 1,
+      "model": [
+        "1161",
+        0
+      ],
+      "positive": [
+        "1160",
+        0
+      ],
+      "negative": [
+        "1160",
+        1
+      ],
+      "latent_image": [
+        "1160",
+        3
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "1166": {
+    "inputs": {
+      "fill": "neutral",
+      "falloff": 11,
+      "image": [
+        "771",
+        0
+      ],
+      "mask": [
+        "1142",
+        0
+      ]
+    },
+    "class_type": "INPAINT_MaskedFill",
+    "_meta": {
+      "title": "Fill Masked Area"
+    }
+  },
+  "1170": {
+    "inputs": {
+      "scale": 3.6,
+      "adaptive_scale": 0,
+      "unet_block": "output",
+      "unet_block_id": 0,
+      "sigma_start": -1,
+      "sigma_end": -1,
+      "rescale": 0,
+      "rescale_mode": "full",
+      "unet_block_list": "",
+      "model": [
+        "1171",
+        0
+      ]
+    },
+    "class_type": "PerturbedAttention",
+    "_meta": {
+      "title": "magic"
+    }
+  },
+  "1171": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "lora_1": {
+        "on": true,
+        "lora": "xl\\hand 5.5.safetensors",
+        "strength": 1
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "624",
+        0
+      ],
+      "clip": [
+        "624",
+        1
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)"
+    }
+  },
+  "1172": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "lora_1": {
+        "on": true,
+        "lora": "xl\\skin texture style v4.safetensors",
+        "strength": 0.33
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "781",
+        0
+      ],
+      "clip": [
+        "781",
+        1
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)"
+    }
+  },
+  "1175": {
+    "inputs": {
+      "text": [
+        "1156",
+        0
+      ],
+      "preview": "((five fingers)),((fingers clearly separated)), ((realistic hand anatomy)),((human hand)), ((natural anatomy)), Ultra-realistic (hyperrealism:1.2), (8K UHD:1.2), (photorealistic:1.2),\nZoxana and the man Now both nude, she straddles him on the open car hood, her legs wrapped around his hips, riding him passionately as they brace against the windshield, sweat glistening on their bodies, the empty highway stretching into twilight behind them, erotic realism\n\n\n\n hyper-detailed, 8K photorealistic, shaved_hands"
+    },
+    "class_type": "PreviewText",
+    "_meta": {
+      "title": "Preview Text"
+    }
+  },
+  "1186": {
+    "inputs": {
+      "brightness": 0,
+      "contrast": 1.1,
+      "saturation": 1,
+      "sharpness": 0.99,
+      "blur": 0,
+      "gaussian_blur": 0,
+      "edge_enhance": 0,
+      "detail_enhance": "true",
+      "image": [
+        "959",
+        0
+      ]
+    },
+    "class_type": "Image Filter Adjustments",
+    "_meta": {
+      "title": "Image Filter Adjustments"
+    }
+  },
+  "1191": {
+    "inputs": {
+      "filename_prefix": "2025-08-06/-2025-08-06_15-30-40-batchXLPHOTOREAL_v1Safetensor.safetensors-SS",
+      "images": [
+        "1022",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  }
+}
