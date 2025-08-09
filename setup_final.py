@@ -74,9 +74,36 @@ def install_torch_cuda(cuda_version: str = "cu118"):
 #     run_command(installer_cmd, input_text="Y\n")
 
 
-def clone_repo(repo_url: str, target_dir: Path) -> bool:
+# def clone_repo(repo_url: str, target_dir: Path) -> bool:
+#     """
+#     Clone a Git repo to target_dir or pull if it already exists.
+
+#     Returns:
+#         True if the repo was freshly cloned, False if it already existed and was updated.
+#     """
+#     if target_dir.exists():
+#         logger.info(f"Updating existing repo at {target_dir}")
+#         if GITPYTHON_AVAILABLE:
+#             Repo(target_dir).remotes.origin.pull()
+#         else:
+#             run_command(["git", "-C", str(target_dir), "pull"])
+#         return False
+#     else:
+#         logger.info(f"Cloning {repo_url} -> {target_dir}")
+#         if GITPYTHON_AVAILABLE:
+#             Repo.clone_from(repo_url, str(target_dir))
+#         else:
+#             run_command(["git", "clone", repo_url, str(target_dir)])
+        return True
+    
+def clone_repo(repo_url: str, target_dir: Path, commit: str = None) -> bool:
     """
     Clone a Git repo to target_dir or pull if it already exists.
+
+    Args:
+        repo_url: Git repository URL
+        target_dir: Path to clone into
+        commit: Optional commit hash to checkout after cloning
 
     Returns:
         True if the repo was freshly cloned, False if it already existed and was updated.
@@ -91,10 +118,16 @@ def clone_repo(repo_url: str, target_dir: Path) -> bool:
     else:
         logger.info(f"Cloning {repo_url} -> {target_dir}")
         if GITPYTHON_AVAILABLE:
-            Repo.clone_from(repo_url, str(target_dir))
+            repo = Repo.clone_from(repo_url, str(target_dir))
+            if commit:
+                repo.git.checkout(commit)
         else:
             run_command(["git", "clone", repo_url, str(target_dir)])
+            if commit:
+                print("I will run commit command")
+                run_command(["git", "-C", str(target_dir), "checkout", commit])
         return True
+
 
 
 def install_requirements(path: Path):
@@ -129,11 +162,11 @@ def setup_plugin_root(plugin_dir: Path):
     run_install_scripts(plugin_dir)
 
 
-def install_comfyui(core_url: str, install_dir: Path, cuda_version: str = "cu118"):
+def install_comfyui(core_url: str, install_dir: Path, cuda_version: str = "cu118", commit: str = None):
     """
     Clone and set up the ComfyUI core, including CUDA-enabled PyTorch.
     """
-    clone_repo(core_url, install_dir)
+    clone_repo(core_url, install_dir, commit)
     install_torch_cuda(cuda_version)
     install_requirements(install_dir)
 
@@ -164,35 +197,30 @@ if __name__ == "__main__":
     # --- CONFIGURATION ---
     COMFY_URL = "https://github.com/comfyanonymous/ComfyUI.git"
     CUDA_VERSION = "cu121"   # Update to your CUDA toolkit version
+    COMMIT_HASH = "93c8607d5157d2e30c4d598b01b32d71e07e9e6a"
     PLUGINS = [
-       "https://github.com/chrisgoringe/cg-use-everywhere",
-    "https://github.com/pythongosssss/ComfyUI-Custom-Scripts",
-    "https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes",
-    "https://github.com/Jonseed/ComfyUI-Detail-Daemon",
-    "https://github.com/cubiq/ComfyUI_essentials",
-    "https://github.com/kijai/ComfyUI-KJNodes",
-    "https://github.com/comfyanonymous/ComfyUI_experiments",
-    "https://github.com/cubiq/PuLID_ComfyUI",
-    "https://github.com/Gourieff/ComfyUI-ReActor",
-    "https://github.com/jamesWalker55/comfyui-various",
-    "https://github.com/TTPlanetPig/Comfyui_TTP_Toolset",
-    "https://github.com/yolain/ComfyUI-Easy-Use",
-    "https://github.com/city96/ComfyUI-GGUF",
-    "https://github.com/storyicon/comfyui_segment_anything",
+
+    "https://github.com/rgthree/rgthree-comfy",
     "https://github.com/ltdrdata/ComfyUI-Impact-Pack",
-    "https://github.com/WASasquatch/was-node-suite-comfyui",
-    "https://github.com/kijai/ComfyUI-KJNodes",
-    "https://github.com/Acly/comfyui-inpaint-nodes",
+    "https://github.com/cubiq/ComfyUI_IPAdapter_plus",
     "https://github.com/cubiq/ComfyUI_essentials",
-    "https://github.com/pamparamm/sd-perturbed-attention"
-        # Add more plugin repositories here
+    "https://github.com/cubiq/ComfyUI_FaceAnalysis",
+    "https://github.com/WASasquatch/was-node-suite-comfyui",
+    "https://github.com/jamesWalker55/comfyui-various",
+    "https://github.com/Acly/comfyui-inpaint-nodes",
+    "https://github.com/pamparamm/sd-perturbed-attention",
+    "https://github.com/storyicon/comfyui_segment_anything",
+    "https://github.com/rookiepsi/comfyui-extended",
+    "https://github.com/Gourieff/ComfyUI-ReActor",
+    "https://github.com/EllangoK/ComfyUI-post-processing-nodes",
+    
     ]
 
     base_dir = Path(__file__).parent.resolve()
     comfy_root = base_dir / "ComfyUI"
 
     logger.info("--- Setting up ComfyUI core ---")
-    install_comfyui(COMFY_URL, comfy_root, CUDA_VERSION)
+    install_comfyui(COMFY_URL, comfy_root, CUDA_VERSION, COMMIT_HASH)
 
     logger.info("--- Installing custom nodes ---")
     install_plugins(PLUGINS, comfy_root)

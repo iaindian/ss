@@ -50,21 +50,66 @@ MODELS = [
     # {"url": "https://example.com/model.bin", "filename": "model.bin", "subdir": "custom_models"},
     # Google Drive example:
     # {"url": "https://drive.google.com/uc?id=FILE_ID", "filename": "model_drive.ckpt", "subdir": "custom_models"},
-    
   {
-    "url": "https://huggingface.co/TTPlanet/TTPLanet_SDXL_Controlnet_Tile_Realistic/resolve/main/TTPLANET_Controlnet_Tile_realistic_v2_rank256.safetensors",
-    "filename": "TTPLANET_Controlnet_Tile_realistic_v2_rank256.safetensors",
-    "subdir": "controlnet"
+    "url": "https://huggingface.co/TeALAiN/GmgkneSN_9/resolve/df9ee89f76f30a1d9f33a42e405cf7c30e177da9/batchXLPHOTOREAL_v1Safetensor.safetensors",
+    "filename": "beruPhotoreal.safetensors",
+    "subdir": "checkpoints"
+  },
+  {
+       "url":  "https://huggingface.co/jagat334433/beru_custom/resolve/main/sdxl.vae.safetensors",
+       "filename": "sdxl.vae.safetensors",
+       "subdir":   "vae",
+   },
+  {
+     "url": "https://huggingface.co/jagat334433/beru_custom/blob/main/detailed_notrigger.safetensors",
+    "filename": "detailed_notrigger.safetensors",
+    "subdir": "loras"
+    },
+   {
+     "url": "https://huggingface.co/tianweiy/DMD2/resolve/main/dmd2_sdxl_4step_lora_fp16.safetensors",
+    "filename": "dmd2_sdxl_4step_lora_fp16.safetensors",
+    "subdir": "loras"
+    },
+  {
+     "url": "https://huggingface.co/jagat334433/beru_custom/blob/main/FameGrid_Bold_SDXL_V1.safetensors",
+    "filename": "FameGrid_Bold_SDXL_V1.safetensors",
+    "subdir": "loras"
+    },
+  {
+     "url": "https://huggingface.co/jagat334433/beru_custom/resolve/main/hand%205.5.safetensors",
+    "filename": "hand5.5.safetensors",
+    "subdir": "loras"
+    },
+   {
+     "url": "https://huggingface.co/jagat334433/beru_custom/resolve/main/skin-texture-style-v4.safetensors",
+    "filename": "skin-texture-style-v4.safetensors",
+    "subdir": "loras"
+    },
+   
+       {
+    "url": "https://huggingface.co/ShilongLiu/GroundingDINO/resolve/main/GroundingDINO_SwinT_OGC.cfg.py",
+    "filename": "GroundingDINO_SwinT_OGC.cfg.py",
+    "subdir": "grounding-dino"
   },
 
-
   {
-    "url": "https://huggingface.co/Hishambarakat/checkpoint/resolve/main/ip-adapter_pulid_sdxl_fp16.safetensors",
-    "filename": "ip-adapter_pulid_sdxl_fp16.safetensors",
-    "subdir": "pulid"
+    "url": " https://huggingface.co/ShilongLiu/GroundingDINO/resolve/main/groundingdino_swint_ogc.pth",
+    "filename": "groundingdino_swint_ogc.pth",
+    "subdir": "grounding-dino"
+  },
+     
+  {
+    "url": "https://huggingface.co/lllyasviel/fooocus_inpaint/resolve/main/fooocus_inpaint_head.pth",
+    "filename": "fooocus_inpaint_head.pth",
+    "subdir": "inpaint"
   },
 
   {
+    "url": "https://huggingface.co/lllyasviel/fooocus_inpaint/resolve/main/inpaint_v26.fooocus.patch",
+    "filename": "inpaint_v26.fooocus.patch",
+    "subdir": "inpaint"
+  },
+ {
     "url": "https://huggingface.co/datasets/Gourieff/ReActor/resolve/main/models/inswapper_128.onnx",
     "filename": "inswapper_128.onnx",
     "subdir": "insightface"
@@ -131,90 +176,9 @@ MODELS = [
        "filename": "buffalo_l.zip",
        "subdir":   "insightface/models/buffalo_l",
    },
-  {
-       "url":  "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors",
-       "filename": "clip_l.safetensors",
-       "subdir":   "clip",
-   },
-  {
-       "url":  "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors",
-       "filename": "t5xxl_fp8_e4m3fn.safetensors",
-       "subdir":   "clip",
-   },
-  {
-       "url":  "https://huggingface.co/jagat334433/beru_custom/resolve/main/ae.safetensors",
-       "filename": "ae.safetensors",
-       "subdir":   "vae",
-   },
-  # loras
-  {
-     "url": "https://huggingface.co/jagat334433/beru_custom/blob/main/detailed_notrigger.safetensors",
-    "filename": "detailed_notrigger.safetensors",
-    "subdir": "loras"
-    },
-   {
-     "url": "https://huggingface.co/tianweiy/DMD2/resolve/main/dmd2_sdxl_4step_lora_fp16.safetensors",
-    "filename": "dmd2_sdxl_4step_lora_fp16.safetensors",
-    "subdir": "loras"
-    },
-  {
-     "url": "https://huggingface.co/jagat334433/beru_custom/resolve/main/ae.safetensors",
-    "filename": "ae.safetensors",
-    "subdir": "loras"
-    },
-  {
-     "url": "https://huggingface.co/jagat334433/beru_custom/resolve/main/hand%205.5.safetensors",
-    "filename": "hand5.5.safetensors",
-    "subdir": "loras"
-    },
-    {
-    "url": "https://huggingface.co/jagat334433/beru_custom/resolve/main/Anal_Sex.safetensors",
-    "filename": "Anal_Sex.safetensors",
-    "subdir": "loras"
-  },
- 
-   
-       {
-    "url": "https://huggingface.co/jagat334433/beru_custom/resolve/main/beru_custom_2.safetensors",
-    "filename": "beru_custom_2.safetensors",
-    "subdir": "checkpoints"
-  },
-       {
-    "url": "https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q4_K_S.gguf",
-    "filename": "flux1-dev-Q4_K_S.gguf",
-    "subdir": "unet"
-  },
-      #  dfixmodels
-    {
-    "url": "https://huggingface.co/ShilongLiu/GroundingDINO/resolve/main/GroundingDINO_SwinT_OGC.cfg.py",
-    "filename": "GroundingDINO_SwinT_OGC.cfg.py",
-    "subdir": "grounding-dino"
-  },
 
-  {
-    "url": " https://huggingface.co/ShilongLiu/GroundingDINO/resolve/main/groundingdino_swint_ogc.pth",
-    "filename": "groundingdino_swint_ogc.pth",
-    "subdir": "grounding-dino"
-  },
-     
-  {
-    "url": "https://huggingface.co/lllyasviel/fooocus_inpaint/resolve/main/fooocus_inpaint_head.pth",
-    "filename": "fooocus_inpaint_head.pth",
-    "subdir": "inpaint"
-  },
-
-  {
-    "url": "https://huggingface.co/lllyasviel/fooocus_inpaint/resolve/main/inpaint_v26.fooocus.patch",
-    "filename": "inpaint_v26.fooocus.patch",
-    "subdir": "inpaint"
-  },
-  #     {
-  #      "url":  "https://huggingface.co/black-forest-labs/FLUX.1-dev/resolve/main/flux1-dev.safetensors",
-  #      "filename": "flux1-dev.safetensors",
-  #      "subdir":   "diffusion_models",
-  #  },
-   
-    
+    # 
+  
 ]
 
 

@@ -10,3 +10,7 @@ test_inputs/
 scripts
 myenv
 wf
+.env
+myenv
+ComfyUI
+junk/

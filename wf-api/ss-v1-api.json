@@ -24,7 +24,7 @@
   },
   "624": {
     "inputs": {
-      "ckpt_name": "batchXLPHOTOREAL_v1Safetensor.safetensors"
+      "ckpt_name": "beruPhotoreal.safetensors"
     },
     "class_type": "CheckpointLoaderSimple",
     "_meta": {
@@ -208,12 +208,12 @@
       },
       "lora_1": {
         "on": true,
-        "lora": "xl\\FameGrid_Bold_SDXL_V1.safetensors",
+        "lora": "FameGrid_Bold_SDXL_V1.safetensors",
         "strength": 0.65
       },
       "lora_2": {
         "on": true,
-        "lora": "xl\\detailed_notrigger.safetensors",
+        "lora": "detailed_notrigger.safetensors",
         "strength": 0.1
       },
       "➕ Add Lora": "",
@@ -641,12 +641,12 @@
       },
       "lora_1": {
         "on": true,
-        "lora": "common\\dmd2_sdxl_4step_lora_fp16.safetensors",
+        "lora": "dmd2_sdxl_4step_lora_fp16.safetensors",
         "strength": 0.85
       },
       "lora_2": {
         "on": true,
-        "lora": "xl\\skin texture style v4.safetensors",
+        "lora": "skin-texture-style-v4.safetensors",
         "strength": 0.20000000000000007
       },
       "➕ Add Lora": "",
@@ -747,12 +747,12 @@
       },
       "lora_1": {
         "on": true,
-        "lora": "xl\\skin texture style v4.safetensors",
+        "lora": "skin-texture-style-v4.safetensors",
         "strength": 0.85
       },
       "lora_2": {
         "on": false,
-        "lora": "xl\\skin texture style v4.safetensors",
+        "lora": "skin-texture-style-v4.safetensors",
         "strength": 0.20000000000000007
       },
       "➕ Add Lora": "",
@@ -1044,7 +1044,7 @@
       },
       "lora_1": {
         "on": true,
-        "lora": "xl\\hand 5.5.safetensors",
+        "lora": "hand5.5.safetensors",
         "strength": 1
       },
       "➕ Add Lora": "",
@@ -1069,7 +1069,7 @@
       },
       "lora_1": {
         "on": true,
-        "lora": "xl\\skin texture style v4.safetensors",
+        "lora": "skin-texture-style-v4.safetensors",
         "strength": 0.33
       },
       "➕ Add Lora": "",
@@ -1122,7 +1122,7 @@
   },
   "1191": {
     "inputs": {
-      "filename_prefix": "2025-08-06/-2025-08-06_15-30-40-batchXLPHOTOREAL_v1Safetensor.safetensors-SS",
+      "filename_prefix": "2025-08-06/-2025-08-06_15-30-40-beruPhotoreal.safetensors-SS",
       "images": [
         "1022",
         0
